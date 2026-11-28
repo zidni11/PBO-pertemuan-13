@@ -1,4 +1,4 @@
-public class COD extends Pembayaran {
+public class COD extends Pembayaran implements Struk {
     private String alamatPengiriman;
 
     public COD(String nomor, double jumlah, String alamatPengiriman) {
@@ -21,5 +21,18 @@ public class COD extends Pembayaran {
     @Override
     protected String detailPembayaran() {
         return "COD ke alamat: " + alamatPengiriman;
+    }
+
+    /**
+     * Mencetak struk ringkas untuk pembayaran COD.
+     */
+    @Override
+    public void cetakStruk() {
+        System.out.println("=== STRUK COD ===");
+        System.out.println("Nomor  : " + nomor);
+        System.out.println("Alamat : " + alamatPengiriman);
+        System.out.println("Jumlah : " + formatRupiah(jumlah));
+        System.out.println("Biaya  : " + formatRupiah(hitungBiaya()));
+        System.out.println("Total  : " + formatRupiah(hitungTotalBayar()));
     }
 }

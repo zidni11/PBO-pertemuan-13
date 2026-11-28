@@ -14,4 +14,49 @@ public class Checkout {
             System.out.println("-----------------------------------");
         }
     }
+
+    /**
+     * Mencetak seluruh bukti transaksi secara polimorfik.
+     *
+     * @param daftarBukti daftar objek yang mengimplementasikan CetakBukti
+     */
+    public void cetakDaftarBukti(List<? extends CetakBukti> daftarBukti) {
+        if (daftarBukti == null || daftarBukti.isEmpty()) {
+            System.out.println("Tidak ada bukti untuk dicetak.");
+            return;
+        }
+        for (CetakBukti bukti : daftarBukti) {
+            if (bukti == null) {
+                continue;
+            }
+            bukti.cetakBukti();
+            System.out.println("-----------------------------------");
+        }
+    }
+
+    /**
+     * Menerapkan diskon pada seluruh objek yang dapat menerima diskon.
+     *
+     * @param daftar objek yang mengimplementasikan DapatDiskon
+     * @param persenDiskon persen diskon antara 0 sampai 100
+     */
+    public void terapkanDiskon(List<? extends DapatDiskon> daftar, double persenDiskon) {
+        DapatDiskon.validasiPersenDiskon(persenDiskon);
+        if (daftar == null || daftar.isEmpty()) {
+            System.out.println("Tidak ada objek untuk diberi diskon.");
+            return;
+        }
+        for (DapatDiskon item : daftar) {
+            if (item == null) {
+                continue;
+            }
+            double diskon = item.hitungDiskon(persenDiskon);
+            double hargaAkhir = item.hitungHargaSetelahDiskon(persenDiskon);
+            System.out.println("Objek       : " + item);
+            System.out.println("Diskon      : " + persenDiskon + "%");
+            System.out.println("Potongan    : " + Pembayaran.formatRupiah(diskon));
+            System.out.println("Harga Akhir : " + Pembayaran.formatRupiah(hargaAkhir));
+            System.out.println("-----------------------------------");
+        }
+    }
 }

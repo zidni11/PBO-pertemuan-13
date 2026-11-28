@@ -1,7 +1,7 @@
 import java.util.Locale;
 import java.util.Objects;
 
-public class Produk {
+public class Produk implements DapatDiskon {
     private String kodeProduk;
     private String namaProduk;
     private double harga;
@@ -33,6 +33,29 @@ public class Produk {
 
     public double getHarga() {
         return harga;
+    }
+
+    /**
+     * Menghitung nominal potongan diskon berdasarkan harga produk.
+     *
+     * @param persenDiskon persen diskon antara 0 sampai 100
+     * @return nominal potongan harga
+     */
+    @Override
+    public double hitungDiskon(double persenDiskon) {
+        DapatDiskon.validasiPersenDiskon(persenDiskon);
+        return harga * persenDiskon / 100.0;
+    }
+
+    /**
+     * Menghitung harga produk setelah dipotong diskon.
+     *
+     * @param persenDiskon persen diskon antara 0 sampai 100
+     * @return harga setelah diskon
+     */
+    @Override
+    public double hitungHargaSetelahDiskon(double persenDiskon) {
+        return harga - hitungDiskon(persenDiskon);
     }
 
     // Override toString() untuk menampilkan informasi objek secara rapi

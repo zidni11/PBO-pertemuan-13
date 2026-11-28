@@ -1,4 +1,4 @@
-public class Transfer extends Pembayaran {
+public class Transfer extends Pembayaran implements Invoice {
     private String bank;
 
     public Transfer(String nomor, double jumlah, String bank) {
@@ -21,5 +21,19 @@ public class Transfer extends Pembayaran {
     @Override
     protected String detailPembayaran() {
         return "Transfer Bank (" + bank + ")";
+    }
+
+    /**
+     * Mencetak invoice resmi untuk pembayaran transfer bank.
+     */
+    @Override
+    public void cetakInvoice() {
+        System.out.println("=== INVOICE TRANSFER BANK ===");
+        System.out.println("Nomor Transaksi : " + nomor);
+        System.out.println("Bank            : " + bank);
+        System.out.println("Jumlah          : " + formatRupiah(jumlah));
+        System.out.println("Biaya Admin     : " + formatRupiah(hitungBiaya()));
+        System.out.println("Total Tagihan   : " + formatRupiah(hitungTotalBayar()));
+        System.out.println("Detail          : " + detailPembayaran());
     }
 }

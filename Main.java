@@ -1,32 +1,64 @@
-import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== Pengujian Checkout (Polymorphism & Template Method) ===");
-
-        List<Pembayaran> transaksiList = new ArrayList<>();
-        transaksiList.add(new Transfer("TRX001", 45000, "BCA"));
-        transaksiList.add(new Transfer("TRX002", 150000, "Mandiri"));
-        transaksiList.add(new EWallet("TRX003", 45000, "GoPay"));
-        transaksiList.add(new EWallet("TRX004", 150000, "OVO"));
-        transaksiList.add(new COD("TRX005", 75000, "Jl. Merdeka No. 10"));
-        transaksiList.add(new COD("TRX006", 120000, "Jl. Sudirman No. 25"));
-
         Checkout checkout = new Checkout();
-        checkout.prosesCheckout(transaksiList);
 
-        System.out.println("=== Pengujian Produk (toString, equals, hashCode) ===");
+        Transfer transfer = new Transfer("TRX001", 150000, "BCA");
+        EWallet ewallet = new EWallet("TRX002", 75000, "GoPay");
+        COD cod = new COD("TRX003", 90000, "Jl. Merdeka No. 10");
+        Produk produk1 = new Produk("PRD01", "Mechanical Keyboard", 450000);
+        Produk produk2 = new Produk("PRD02", "Wireless Mouse", 150000);
 
-        Produk prod1 = new Produk("PRD01", "Mechanical Keyboard", 450000);
-        Produk prod2 = new Produk("PRD01", "Mechanical Keyboard RGB", 500000);
-        Produk prod3 = new Produk("PRD02", "Wireless Mouse", 150000);
+        ujiDapatDibayar(transfer, ewallet, cod);
+        ujiDapatDiskon(checkout, produk1, produk2);
+        ujiCetakBukti(checkout, transfer, ewallet, cod);
+        ujiStruk(ewallet, cod);
+        ujiInvoice(transfer);
+    }
 
-        System.out.println(prod1);
-        System.out.println(prod3);
-        System.out.println("Apakah prod1 sama dengan prod2? " + prod1.equals(prod2));
-        System.out.println("Apakah prod1 sama dengan prod3? " + prod1.equals(prod3));
-        System.out.println("hashCode prod1: " + prod1.hashCode());
-        System.out.println("hashCode prod2: " + prod2.hashCode());
+    private static void ujiDapatDibayar(DapatDibayar... daftar) {
+        System.out.println("=== DapatDibayar ===");
+        for (DapatDibayar item : daftar) {
+            System.out.println(item.getClass().getSimpleName() + " : "
+                    + Pembayaran.formatRupiah(item.hitungTotalBayar()));
+        }
+        System.out.println();
+    }
+
+    private static void ujiDapatDiskon(Checkout checkout, Produk produk1, Produk produk2) {
+        System.out.println("=== DapatDiskon ===");
+        System.out.println(produk1);
+        System.out.println("Diskon 15%        : "
+                + Pembayaran.formatRupiah(produk1.hitungDiskon(15)));
+        System.out.println("Harga setelah 15% : "
+                + Pembayaran.formatRupiah(produk1.hitungHargaSetelahDiskon(15)));
+
+        System.out.println("-- Diskon polimorfik via Checkout (10%) --");
+        checkout.terapkanDiskon(List.of(produk2), 10);
+        System.out.println();
+    }
+
+    private static void ujiCetakBukti(Checkout checkout, CetakBukti... daftar) {
+        System.out.println("=== CetakBukti (polimorfik) ===");
+        checkout.cetakDaftarBukti(List.of(daftar));
+        System.out.println();
+    }
+
+    private static void ujiStruk(Struk... daftar) {
+        System.out.println("=== Struk (extends CetakBukti) ===");
+        for (Struk struk : daftar) {
+            struk.cetakStruk();
+            System.out.println("-----------------------------------");
+        }
+        System.out.println();
+    }
+
+    private static void ujiInvoice(Invoice... daftar) {
+        System.out.println("=== Invoice (extends CetakBukti) ===");
+        for (Invoice invoice : daftar) {
+            invoice.cetakInvoice();
+            System.out.println("-----------------------------------");
+        }
     }
 }

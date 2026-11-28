@@ -1,6 +1,6 @@
 import java.util.Locale;
 
-public abstract class Pembayaran {
+public abstract class Pembayaran implements DapatDibayar {
     protected String nomor;
     protected double jumlah;
 
@@ -21,6 +21,16 @@ public abstract class Pembayaran {
 
     public double getJumlah() {
         return jumlah;
+    }
+
+    /**
+     * Menghitung total pembayaran dari jumlah transaksi dan biaya tambahan.
+     *
+     * @return total yang harus dibayar
+     */
+    @Override
+    public double hitungTotalBayar() {
+        return jumlah + hitungBiaya();
     }
 
     public abstract long hitungBiaya();

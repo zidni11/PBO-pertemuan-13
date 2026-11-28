@@ -1,4 +1,4 @@
-public class EWallet extends Pembayaran {
+public class EWallet extends Pembayaran implements Struk {
     private String namaAkun;
 
     public EWallet(String nomor, double jumlah, String namaAkun) {
@@ -21,5 +21,18 @@ public class EWallet extends Pembayaran {
     @Override
     protected String detailPembayaran() {
         return "E-Wallet (" + namaAkun + ")";
+    }
+
+    /**
+     * Mencetak struk ringkas untuk pembayaran e-wallet.
+     */
+    @Override
+    public void cetakStruk() {
+        System.out.println("=== STRUK E-WALLET ===");
+        System.out.println("Nomor  : " + nomor);
+        System.out.println("Akun   : " + namaAkun);
+        System.out.println("Jumlah : " + formatRupiah(jumlah));
+        System.out.println("Biaya  : " + formatRupiah(hitungBiaya()));
+        System.out.println("Total  : " + formatRupiah(hitungTotalBayar()));
     }
 }
