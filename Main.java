@@ -1,6 +1,10 @@
 import java.util.List;
 
 public class Main {
+    private static final int PERSEN_DISKON_UTAMA = 15;
+    private static final int PERSEN_DISKON_POLIMORFIK = 10;
+    private static final int JUMLAH_TRANSAKSI_DIHARAPKAN = 3;
+
     public static void main(String[] args) {
         Checkout checkout = new Checkout();
 
@@ -15,6 +19,9 @@ public class Main {
         ujiCetakBukti(checkout, transfer, ewallet, cod);
         ujiStruk(ewallet, cod);
         ujiInvoice(transfer);
+        ujiJumlahTransaksi(JUMLAH_TRANSAKSI_DIHARAPKAN);
+        ujiStatusPesanan(transfer);
+        ujiWrapper(transfer, ewallet);
     }
 
     private static void ujiDapatDibayar(DapatDibayar... daftar) {
@@ -29,13 +36,13 @@ public class Main {
     private static void ujiDapatDiskon(Checkout checkout, Produk produk1, Produk produk2) {
         System.out.println("=== DapatDiskon ===");
         System.out.println(produk1);
-        System.out.println("Diskon 15%        : "
-                + Pembayaran.formatRupiah(produk1.hitungDiskon(15)));
-        System.out.println("Harga setelah 15% : "
-                + Pembayaran.formatRupiah(produk1.hitungHargaSetelahDiskon(15)));
+        System.out.println("Diskon " + PERSEN_DISKON_UTAMA + "%        : "
+                + Pembayaran.formatRupiah(produk1.hitungDiskon(PERSEN_DISKON_UTAMA)));
+        System.out.println("Harga setelah " + PERSEN_DISKON_UTAMA + "% : "
+                + Pembayaran.formatRupiah(produk1.hitungHargaSetelahDiskon(PERSEN_DISKON_UTAMA)));
 
-        System.out.println("-- Diskon polimorfik via Checkout (10%) --");
-        checkout.terapkanDiskon(List.of(produk2), 10);
+        System.out.println("-- Diskon polimorfik via Checkout (" + PERSEN_DISKON_POLIMORFIK + "%) --");
+        checkout.terapkanDiskon(List.of(produk2), PERSEN_DISKON_POLIMORFIK);
         System.out.println();
     }
 
@@ -49,7 +56,7 @@ public class Main {
         System.out.println("=== Struk (extends CetakBukti) ===");
         for (Struk struk : daftar) {
             struk.cetakStruk();
-            System.out.println("-----------------------------------");
+            System.out.println(Pembayaran.GARIS_PEMISAH);
         }
         System.out.println();
     }
@@ -58,7 +65,49 @@ public class Main {
         System.out.println("=== Invoice (extends CetakBukti) ===");
         for (Invoice invoice : daftar) {
             invoice.cetakInvoice();
-            System.out.println("-----------------------------------");
+            System.out.println(Pembayaran.GARIS_PEMISAH);
         }
+        System.out.println();
+    }
+
+    private static void ujiJumlahTransaksi(int jumlahDiharapkan) {
+        System.out.println("=== jumlahTransaksi (static) ===");
+        Integer jumlah = Pembayaran.getJumlahTransaksi(); // autoboxing int -> Integer
+        System.out.println("Jumlah transaksi dibuat : " + jumlah);
+        System.out.println("Sesuai perkiraan        : " + jumlah.equals(jumlahDiharapkan));
+        System.out.println();
+    }
+
+    private static void ujiStatusPesanan(Pembayaran pembayaran) {
+        System.out.println("=== StatusPesanan ===");
+        StatusPesanan status = pembayaran.getStatus();
+        System.out.println("Awal : " + status + " - " + status.getKeterangan());
+        while (status != StatusPesanan.SELESAI) {
+            status = pembayaran.majukanStatus();
+            System.out.println("Next : " + status + " - " + status.getKeterangan());
+        }
+        System.out.println();
+    }
+
+    private static void ujiWrapper(Transfer transfer, EWallet ewallet) {
+        System.out.println("=== Wrapper Class & Autoboxing ===");
+        Double totalTransfer = transfer.hitungTotalBayar(); // autoboxing double -> Double
+        Double totalEWallet = ewallet.hitungTotalBayar();   // autoboxing double -> Double
+        double selisih = totalTransfer - totalEWallet;      // unboxing Double -> double
+
+        System.out.println("Total transfer (Double) : " + Pembayaran.formatRupiah(totalTransfer));
+        System.out.println("Total e-wallet (Double) : " + Pembayaran.formatRupiah(totalEWallet));
+        System.out.println("Selisih (unboxing)      : " + Pembayaran.formatRupiah(selisih));
+        System.out.println("Total sama? (.equals()) : " + totalTransfer.equals(totalEWallet));
+
+        Integer kecilA = 100;
+        Integer kecilB = 100;
+        Integer besarA = 200;
+        Integer besarB = 200;
+
+        System.out.println("100 == 100 (dalam cache)   : " + (kecilA == kecilB));
+        System.out.println("200 == 200 (di luar cache) : " + (besarA == besarB));
+        System.out.println("200.equals(200)            : " + besarA.equals(besarB));
+        System.out.println();
     }
 }

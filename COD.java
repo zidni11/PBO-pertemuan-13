@@ -1,5 +1,9 @@
 public class COD extends Pembayaran implements Struk {
-    private String alamatPengiriman;
+    private static final double AMBANG_BIAYA_GRATIS = 100_000;
+    private static final long BIAYA_ONGKIR = 10_000L;
+    private static final long BIAYA_GRATIS = 0L;
+
+    private final String alamatPengiriman;
 
     public COD(String nomor, double jumlah, String alamatPengiriman) {
         super(nomor, jumlah);
@@ -15,7 +19,7 @@ public class COD extends Pembayaran implements Struk {
 
     @Override
     public long hitungBiaya() {
-        return jumlah < 100000 ? 10000L : 0L;
+        return jumlah < AMBANG_BIAYA_GRATIS ? BIAYA_ONGKIR : BIAYA_GRATIS;
     }
 
     @Override

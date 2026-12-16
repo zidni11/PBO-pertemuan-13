@@ -1,5 +1,7 @@
 public class EWallet extends Pembayaran implements Struk {
-    private String namaAkun;
+    private static final double PERSEN_BIAYA = 0.015;
+
+    private final String namaAkun;
 
     public EWallet(String nomor, double jumlah, String namaAkun) {
         super(nomor, jumlah);
@@ -15,7 +17,7 @@ public class EWallet extends Pembayaran implements Struk {
 
     @Override
     public long hitungBiaya() {
-        return Math.round(jumlah * 0.015);
+        return Math.round(jumlah * PERSEN_BIAYA);
     }
 
     @Override

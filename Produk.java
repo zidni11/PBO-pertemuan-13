@@ -2,9 +2,11 @@ import java.util.Locale;
 import java.util.Objects;
 
 public class Produk implements DapatDiskon {
-    private String kodeProduk;
-    private String namaProduk;
-    private double harga;
+    private static final String LOCALE_ID = "id-ID";
+
+    private final String kodeProduk;
+    private final String namaProduk;
+    private final double harga;
 
     public Produk(String kodeProduk, String namaProduk, double harga) {
         // Validasi agar objek tidak dibuat dengan data yang tidak valid
@@ -44,7 +46,7 @@ public class Produk implements DapatDiskon {
     @Override
     public double hitungDiskon(double persenDiskon) {
         DapatDiskon.validasiPersenDiskon(persenDiskon);
-        return harga * persenDiskon / 100.0;
+        return harga * persenDiskon / DapatDiskon.PERSEN_MAKS;
     }
 
     /**
@@ -61,7 +63,7 @@ public class Produk implements DapatDiskon {
     // Override toString() untuk menampilkan informasi objek secara rapi
     @Override
     public String toString() {
-        return String.format(Locale.forLanguageTag("id-ID"),
+        return String.format(Locale.forLanguageTag(LOCALE_ID),
                 "Produk[Kode: %s | Nama: %s | Harga: Rp %,.0f]",
                 kodeProduk, namaProduk, harga);
     }

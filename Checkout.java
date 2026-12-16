@@ -11,7 +11,7 @@ public class Checkout {
                 continue;
             }
             p.proses();
-            System.out.println("-----------------------------------");
+            System.out.println(Pembayaran.GARIS_PEMISAH);
         }
     }
 
@@ -30,7 +30,7 @@ public class Checkout {
                 continue;
             }
             bukti.cetakBukti();
-            System.out.println("-----------------------------------");
+            System.out.println(Pembayaran.GARIS_PEMISAH);
         }
     }
 
@@ -56,7 +56,7 @@ public class Checkout {
             System.out.println("Diskon      : " + persenDiskon + "%");
             System.out.println("Potongan    : " + Pembayaran.formatRupiah(diskon));
             System.out.println("Harga Akhir : " + Pembayaran.formatRupiah(hargaAkhir));
-            System.out.println("-----------------------------------");
+            System.out.println(Pembayaran.GARIS_PEMISAH);
         }
     }
 }

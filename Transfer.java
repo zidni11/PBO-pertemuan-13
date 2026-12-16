@@ -1,5 +1,7 @@
 public class Transfer extends Pembayaran implements Invoice {
-    private String bank;
+    private static final long BIAYA_ADMIN = 4000L;
+
+    private final String bank;
 
     public Transfer(String nomor, double jumlah, String bank) {
         super(nomor, jumlah);
@@ -15,7 +17,7 @@ public class Transfer extends Pembayaran implements Invoice {
 
     @Override
     public long hitungBiaya() {
-        return 4000;
+        return BIAYA_ADMIN;
     }
 
     @Override
