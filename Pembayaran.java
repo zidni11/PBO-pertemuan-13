@@ -110,6 +110,8 @@ public abstract class Pembayaran implements DapatDibayar, Serializable {
         final long biaya = hitungBiaya();
         final double total = jumlah + (double) biaya;
 
+        System.out.println(">> DETAIL TRANSAKSI");
+        System.out.println(GARIS_PEMISAH);
         System.out.println("Nomor Transaksi : " + nomor);
         System.out.println("Jumlah          : " + formatRupiah(jumlah));
         System.out.println("Biaya           : " + formatRupiah(biaya));

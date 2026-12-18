@@ -35,6 +35,7 @@ public class Transfer extends Pembayaran implements Invoice, Serializable {
     @Override
     public void cetakInvoice() {
         System.out.println("=== INVOICE TRANSFER BANK ===");
+        System.out.println(GARIS_PEMISAH);
         System.out.println("Nomor Transaksi : " + nomor);
         System.out.println("Bank            : " + bank);
         System.out.println("Jumlah          : " + formatRupiah(jumlah));

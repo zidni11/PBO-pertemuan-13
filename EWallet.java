@@ -35,6 +35,7 @@ public class EWallet extends Pembayaran implements Struk, Serializable {
     @Override
     public void cetakStruk() {
         System.out.println("=== STRUK E-WALLET ===");
+        System.out.println(GARIS_PEMISAH);
         System.out.println("Nomor  : " + nomor);
         System.out.println("Akun   : " + namaAkun);
         System.out.println("Jumlah : " + formatRupiah(jumlah));

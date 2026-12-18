@@ -37,6 +37,7 @@ public class COD extends Pembayaran implements Struk, Serializable {
     @Override
     public void cetakStruk() {
         System.out.println("=== STRUK COD ===");
+        System.out.println(GARIS_PEMISAH);
         System.out.println("Nomor  : " + nomor);
         System.out.println("Alamat : " + alamatPengiriman);
         System.out.println("Jumlah : " + formatRupiah(jumlah));
