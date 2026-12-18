@@ -1,4 +1,8 @@
-public class EWallet extends Pembayaran implements Struk {
+import java.io.Serializable;
+
+public class EWallet extends Pembayaran implements Struk, Serializable {
+    private static final long serialVersionUID = 1L;
+
     private static final double PERSEN_BIAYA = 0.015;
 
     private final String namaAkun;

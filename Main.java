@@ -1,3 +1,6 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 public class Main {
@@ -5,7 +8,8 @@ public class Main {
     private static final int PERSEN_DISKON_POLIMORFIK = 10;
     private static final int JUMLAH_TRANSAKSI_DIHARAPKAN = 3;
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+            throws IOException, ClassNotFoundException, TransaksiTidakValidException {
         Checkout checkout = new Checkout();
 
         Transfer transfer = new Transfer("TRX001", 150000, "BCA");
@@ -22,6 +26,8 @@ public class Main {
         ujiJumlahTransaksi(JUMLAH_TRANSAKSI_DIHARAPKAN);
         ujiStatusPesanan(transfer);
         ujiWrapper(transfer, ewallet);
+        ujiCustomException(transfer);
+        ujiRiwayatTransaksi();
     }
 
     private static void ujiDapatDibayar(DapatDibayar... daftar) {
@@ -78,7 +84,8 @@ public class Main {
         System.out.println();
     }
 
-    private static void ujiStatusPesanan(Pembayaran pembayaran) {
+    private static void ujiStatusPesanan(Pembayaran pembayaran)
+            throws TransaksiTidakValidException {
         System.out.println("=== StatusPesanan ===");
         StatusPesanan status = pembayaran.getStatus();
         System.out.println("Awal : " + status + " - " + status.getKeterangan());
@@ -108,6 +115,58 @@ public class Main {
         System.out.println("100 == 100 (dalam cache)   : " + (kecilA == kecilB));
         System.out.println("200 == 200 (di luar cache) : " + (besarA == besarB));
         System.out.println("200.equals(200)            : " + besarA.equals(besarB));
+        System.out.println();
+    }
+
+    private static void ujiCustomException(Pembayaran transaksi)
+            throws TransaksiTidakValidException {
+        System.out.println("=== Custom Exception ===");
+        try {
+            new Transfer("TRX-BATAS", Pembayaran.BATAS_MAKSIMAL_TRANSAKSI + 1, "BCA")
+                    .validasiTransaksi();
+            System.out.println("Tidak ada exception nominal (tidak diharapkan)");
+        } catch (TransaksiTidakValidException e) {
+            System.out.println("Nominal melebihi batas : " + e.getMessage());
+        }
+
+        while (transaksi.getStatus() != StatusPesanan.SELESAI) {
+            transaksi.majukanStatus();
+        }
+        try {
+            transaksi.majukanStatus();
+            System.out.println("Status berhasil dimajukan (tidak diharapkan)");
+        } catch (TransaksiTidakValidException e) {
+            System.out.println("Status sudah selesai   : " + e.getMessage());
+        }
+        System.out.println();
+    }
+
+    private static void ujiRiwayatTransaksi() throws IOException, ClassNotFoundException {
+        System.out.println("=== Riwayat Transaksi (Serializable) ===");
+        Path berkas = Files.createTempFile("riwayat-transaksi-", ".ser");
+        Path berkasTidakAda = berkas.resolveSibling("riwayat-tidak-ada.ser");
+        try {
+            RiwayatTransaksi riwayat = new RiwayatTransaksi(berkas);
+            List<Pembayaran> transaksi = List.of(
+                    new Transfer("TRX-R1", 150_000, "BCA"),
+                    new EWallet("TRX-R2", 75_000, "GoPay"),
+                    new COD("TRX-R3", 90_000, "Jl. Merdeka No. 10"));
+
+            riwayat.simpan(transaksi);
+            List<Pembayaran> hasil = riwayat.muat();
+            System.out.println("Disimpan              : " + transaksi.size() + " transaksi");
+            System.out.println("Dimuat kembali        : " + hasil.size() + " transaksi");
+            System.out.println("Transaksi pertama     : "
+                    + hasil.get(0).getClass().getSimpleName() + " - "
+                    + Pembayaran.formatRupiah(hasil.get(0).hitungTotalBayar()));
+
+            Files.deleteIfExists(berkasTidakAda);
+            List<Pembayaran> hasilKosong = new RiwayatTransaksi(berkasTidakAda).muat();
+            System.out.println("Berkas belum tersedia : " + hasilKosong.size()
+                    + " transaksi (list kosong)");
+        } finally {
+            Files.deleteIfExists(berkas);
+        }
         System.out.println();
     }
 }

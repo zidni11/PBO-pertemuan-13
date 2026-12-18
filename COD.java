@@ -1,4 +1,8 @@
-public class COD extends Pembayaran implements Struk {
+import java.io.Serializable;
+
+public class COD extends Pembayaran implements Struk, Serializable {
+    private static final long serialVersionUID = 1L;
+
     private static final double AMBANG_BIAYA_GRATIS = 100_000;
     private static final long BIAYA_ONGKIR = 10_000L;
     private static final long BIAYA_GRATIS = 0L;

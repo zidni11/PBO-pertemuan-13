@@ -1,12 +1,21 @@
+import java.io.Serializable;
 import java.util.Locale;
 
-public abstract class Pembayaran implements DapatDibayar {
+public abstract class Pembayaran implements DapatDibayar, Serializable {
+    private static final long serialVersionUID = 1L;
+
     /** Garis pemisah yang dipakai pada keluaran transaksi. */
     public static final String GARIS_PEMISAH = "-----------------------------------";
+
+    /** Batas nominal maksimal yang dianggap wajar untuk satu transaksi. */
+    public static final double BATAS_MAKSIMAL_TRANSAKSI = 1_000_000_000.0;
 
     private static final String LOCALE_ID = "id-ID";
     private static final String PESAN_NOMOR_KOSONG = "Nomor transaksi tidak boleh kosong";
     private static final String PESAN_JUMLAH_NEGATIF = "Jumlah tidak boleh negatif";
+    private static final String PESAN_BATAS_MAKSIMAL = "Jumlah transaksi melebihi batas maksimal ";
+    private static final String PESAN_STATUS_SELESAI =
+            "Status pesanan sudah SELESAI dan tidak dapat dimajukan lagi";
 
     private static int jumlahTransaksi = 0;
 
@@ -53,11 +62,27 @@ public abstract class Pembayaran implements DapatDibayar {
     }
 
     /**
+     * Memvalidasi aturan bisnis nominal transaksi.
+     *
+     * @throws TransaksiTidakValidException jika nominal tidak wajar atau melebihi batas
+     */
+    public void validasiTransaksi() throws TransaksiTidakValidException {
+        if (!Double.isFinite(jumlah) || jumlah > BATAS_MAKSIMAL_TRANSAKSI) {
+            throw new TransaksiTidakValidException(
+                    PESAN_BATAS_MAKSIMAL + formatRupiah(BATAS_MAKSIMAL_TRANSAKSI));
+        }
+    }
+
+    /**
      * Memajukan status pesanan ke tahap berikutnya.
      *
      * @return status pesanan setelah dimajukan
+     * @throws TransaksiTidakValidException jika status sudah SELESAI
      */
-    public StatusPesanan majukanStatus() {
+    public StatusPesanan majukanStatus() throws TransaksiTidakValidException {
+        if (status == StatusPesanan.SELESAI) {
+            throw new TransaksiTidakValidException(PESAN_STATUS_SELESAI);
+        }
         status = status.berikutnya();
         return status;
     }

@@ -1,4 +1,8 @@
-public class Transfer extends Pembayaran implements Invoice {
+import java.io.Serializable;
+
+public class Transfer extends Pembayaran implements Invoice, Serializable {
+    private static final long serialVersionUID = 1L;
+
     private static final long BIAYA_ADMIN = 4000L;
 
     private final String bank;
